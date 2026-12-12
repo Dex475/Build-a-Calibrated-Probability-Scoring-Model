@@ -1,0 +1,25 @@
+synthetic: train=15000 calib=7500 test=7500 | positive rate 0.168
+
+               model             variant    ece  ece_quantile  brier  log_loss    auc  ece_ci_low  ece_ci_high
+Logistic regression        Uncalibrated 0.0222        0.0217 0.1246    0.4114 0.6958      0.0161       0.0301
+Logistic regression       Platt scaling 0.0216        0.0212 0.1245    0.4116 0.6958      0.0151       0.0296
+Logistic regression Isotonic regression 0.0085        0.0145 0.1242    0.4116 0.6940      0.0068       0.0168
+      Random forest        Uncalibrated 0.0552        0.0575 0.0724    0.2649 0.8975      0.0498       0.0617
+      Random forest       Platt scaling 0.0093        0.0083 0.0643    0.2349 0.8975      0.0066       0.0155
+      Random forest Isotonic regression 0.0065        0.0089 0.0643    0.2375 0.8968      0.0054       0.0139
+        Naive Bayes        Uncalibrated 0.0420        0.0425 0.1219    0.4060 0.7623      0.0354       0.0491
+        Naive Bayes       Platt scaling 0.0195        0.0192 0.1196    0.3888 0.7623      0.0147       0.0283
+        Naive Bayes Isotonic regression 0.0130        0.0127 0.1193    0.3886 0.7615      0.0101       0.0218
+
+Cost-optimal threshold with FP=1.0, FN=5.0: 0.167
+
+              model             variant  expected_positives  actual_positives  cost_at_threshold  cost_at_0.5
+Logistic regression        Uncalibrated           1247.4078              1258             0.5949       0.7613
+Logistic regression       Platt scaling           1244.8973              1258             0.5944       0.7600
+Logistic regression Isotonic regression           1247.5708              1258             0.5899       0.7165
+      Random forest        Uncalibrated           1260.6120              1258             0.2816       0.4021
+      Random forest       Platt scaling           1255.2428              1258             0.2605       0.3309
+      Random forest Isotonic regression           1252.6131              1258             0.2553       0.3083
+        Naive Bayes        Uncalibrated           1395.0653              1258             0.5035       0.6476
+        Naive Bayes       Platt scaling           1255.7931              1258             0.5059       0.6941
+        Naive Bayes Isotonic regression           1249.7741              1258             0.5004       0.7205
